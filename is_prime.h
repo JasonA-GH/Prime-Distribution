@@ -1,21 +1,35 @@
 unsigned long long* prime_numbers;
 unsigned long long p_index = 0;
-unsigned long long max_count = 17275206;
+//unsigned long long max_count = 17275206;
 
 void init_prime_list()
 {
-  prime_numbers = malloc(sizeof(unsigned long long)*max_count);
 
   FILE* prime_file = fopen("primes", "r");
+  unsigned long long lines = 0;
+  char ch;
+  while(!feof(prime_file))
+    {
+      ch = fgetc(prime_file);
+      if(ch == '\n')
+	{
+	  lines++;
+	}
+    }
 
-  char buffer[64] = {0};
+  rewind(prime_file);
+
+  printf("Found %llu prime numbers\n", lines);
+
+  prime_numbers = malloc(sizeof(unsigned long long)*lines*12);
   
+  char buffer[256] = {0};//For those big numbers
+
   while(fgets(buffer, sizeof(buffer), prime_file))
     {
       prime_numbers[p_index] = atoll(buffer);
 
       p_index++;
-
     }
   
   fclose(prime_file);
@@ -37,6 +51,5 @@ int is_prime(unsigned long long p)
 	return 0;
     }
   
- 
   return 1;
 }

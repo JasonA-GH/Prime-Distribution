@@ -30,6 +30,7 @@ void* checker(void* arg)
 
   for(long long i=d->start; i < d->end; i++)
     {
+
       int p = is_prime(i);
       if(p == 1)
 	{
